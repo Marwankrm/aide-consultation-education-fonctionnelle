@@ -398,17 +398,17 @@ const DOMAINS = {
 };
 const SPECS = {
  orl:{icon:'🌬️',num:1,title:'Ventilation & sommeil',target:'Cible ORL',tab:'ORL',domains:['vent','somm'],
-  objet:"Demande de bilan ORL dans le cadre d'un dépistage fonctionnel",
+  objet:"Demande de bilan ORL",
   intro:"Lors de l'anamnèse et de l'examen clinique de la sphère oro-faciale, j'ai relevé les éléments suivants concernant la ventilation et le sommeil :",
-  request:"Une ventilation nasale efficace étant un prérequis à l'équilibre des fonctions oro-faciales et à la croissance crânio-faciale, je vous l'adresse afin de rechercher une obstruction anatomique (nez, végétations adénoïdes, amygdales, frein lingual, morphologie palatine) ou fonctionnelle (rhinite inflammatoire ou allergique, congestion nasale chronique) et d'envisager la prise en soins médicale ou chirurgicale adaptée, avant ou en complément d'une rééducation oro-myofonctionnelle."},
+  request:"Je vous l'adresse pour un bilan ORL à la recherche d'un obstacle ventilatoire, avant toute rééducation myofonctionnelle."},
  odf:{icon:'🦴',num:2,title:'Structures crânio-faciales',target:'Cible ODF',tab:'Orthodontiste',domains:['stru'],
-  objet:"Demande d'avis orthodontique interceptif et fonctionnel",
+  objet:"Demande d'avis orthodontique",
   intro:"L'examen clinique des structures crânio-faciales et de l'occlusion a mis en évidence les éléments suivants :",
-  request:"Dans le cadre d'une démarche préventive et interceptive visant à accompagner harmonieusement sa croissance dento-maxillaire, je vous l'adresse afin d'établir un bilan orthodontique complet et de juger de l'opportunité d'une prise en soins précoce, associée à une éducation fonctionnelle."},
+  request:"Je vous l'adresse pour un bilan orthodontique et l'opportunité d'une prise en soins interceptive."},
  reed:{icon:'👅',num:3,title:'Fonctions oro-myofaciales',target:'Rééducateur',tab:'Rééducateur',domains:['fonc'],
-  objet:"Demande de bilan et rééducation oro-myofonctionnelle",
+  objet:"Demande de bilan oro-myofonctionnel",
   intro:"Lors de mon examen fonctionnel, j'ai observé les déséquilibres oro-myofonctionnels suivants :",
-  request:"Afin de traiter les causes des dysfonctions (ventilation orale, parafonctions, malpositions de repos) et de normaliser durablement les fonctions oro-faciales (ventilation, positions de repos, déglutition, mastication, phonation), je vous l'adresse pour un bilan oro-myofonctionnel et, si nécessaire, une rééducation adaptée, en coordination avec les autres professionnels du parcours de soins."}
+  request:"Je vous l'adresse pour un bilan oro-myofonctionnel et une rééducation si nécessaire."}
 };
 const KEYS=['orl','odf','reed'];
 const CONSEILS={vent:"ventilation (hygiène nasale, mouchage, ventilation nasale)",succ:"succion et parafonctions (conscientisation, arrêt progressif)",mast:"mastication (alimentation variée et plus « dure »)",repos:"position de repos physiologique (langue au palais, lèvres closes)"};
@@ -536,59 +536,46 @@ function renderPaper(E){
 /* ---------- Courriers ---------- */
 function ph(t){return '<span class="ph">'+esc(t)+'</span>'}
 function reasonFor(k,E){
- const S=SPECS[k], e=E[k];
- if(!e.n) return "Aucun signe n'est coché à ce jour pour cette spécialité ; cette demande est formulée à titre de précaution.";
+ const e=E[k];
+ if(!e.n) return "Aucun signe coché à ce jour.";
  const parts=[];
  e.ds.forEach(d=>{
-  const D=DOMAINS[d.dk];
-  if(d.trig){
-   const names=D.alerts.filter(i=>answers[i.id]).map(i=>i.label.charAt(0).toLowerCase()+i.label.slice(1));
-   parts.push(`<b>${plur(d.A,"signe d'alerte","signes d'alerte")}</b>${d.dk==='vent'||d.dk==='somm'?' '+(d.dk==='vent'?'ventilatoire'+(d.A>1?'s':''):'du sommeil'):''} (${names.join(' ; ')}) — la grille de synthèse prévoit ${D.act}`);
-  }
+  if(d.trig){const D=DOMAINS[d.dk];parts.push(plur(d.A,"signe d'alerte","signes d'alerte")+(d.dk==='vent'?' ventilatoire'+(d.A>1?'s':''):d.dk==='somm'?' du sommeil':''))}
  });
- if(parts.length) return "Cet adressage repose sur la présence de "+parts.join(", ainsi que sur ")+".";
- return `Le seuil d'alerte de la grille de synthèse n'est pas atteint (${plur(e.A,"signe d'alerte","signes d'alerte")}, ${plur(e.C,'autre signe','autres signes')}) ; conformément à l'arbre décisionnel, ces signes nécessitent un contrôle et une surveillance, d'où cette demande d'avis.`;
+ if(parts.length) return "Seuil d'alerte atteint : "+parts.join(' et ')+".";
+ return "Signes isolés, seuil d'alerte non atteint : demande de contrôle.";
 }
 function genLetter(k,E){
  const S=SPECS[k], e=E[k];
  const pn=$('#p-nom').value.trim(), pt=$('#p-titre').value.trim(), pa=$('#p-adr').value.trim(), pc=$('#p-contact').value.trim();
  const name=patientName(), age=ageInfo(), dest=$('#f-dest').value.trim();
  const date=fmtDate($('#f-date').value||todayISO());
- const motif=$('#f-motif').value.trim();
- const motifTxt=(motif&&motif!=='Examen prévention (EBD 3-24 ans)')?' (motif : '+esc(motif)+')':'';
-
- // signes par domaine
  let body='';
  e.ds.forEach(d=>{
   const D=DOMAINS[d.dk];
   const al=D.alerts.filter(i=>answers[i.id]), si=D.signs.filter(i=>answers[i.id]);
   if(!al.length&&!si.length) return;
-  if(S.domains.length>1) body+=`<p style="margin:12px 0 4px"><b>${D.name} :</b></p>`;
-  body+='<ul>'+al.map(i=>`<li><b>${esc(i.letter)}</b> <i>(signe d’alerte)</i><span class="why">${esc(i.why)}</span></li>`).join('')
-        +si.map(i=>`<li><b>${esc(i.letter)}</b><span class="why">${esc(i.why)}</span></li>`).join('')+'</ul>';
+  if(S.domains.length>1) body+=`<p style="margin:10px 0 2px"><b>${D.name} :</b></p>`;
+  body+='<ul>'+al.map(i=>`<li>${esc(i.label)} <i>(signe d’alerte)</i></li>`).join('')+si.map(i=>`<li>${esc(i.label)}</li>`).join('')+'</ul>';
  });
- if(!body) body='<p><i>(Aucun signe coché pour cette spécialité.)</i></p>';
+ if(!body) body='<p><i>(Aucun signe coché.)</i></p>';
 
- // request (+ sommeil)
  let request=esc(S.request);
- if(k==='orl'&&e.ds.find(d=>d.dk==='somm').trig) request+=" Compte tenu des signes d'alerte relatifs au sommeil, je vous remercie d'évaluer l'opportunité d'une orientation vers un médecin du sommeil.";
+ if(k==='orl'&&e.ds.find(d=>d.dk==='somm').trig) request+=" Avis du médecin du sommeil à envisager.";
 
- // compléments
  const ctx=[]; const typo=$('#f-typo').value, repos=$('#f-repos').value, ef=$('#f-ef').value, ctrl=$('#f-ctrl').value;
- if(k==='odf'&&typo) ctx.push('typologie faciale '+esc(typo));
- if(k==='reed'&&repos) ctx.push(repos==='ok'?'position de repos physiologique conforme (langue au palais, lèvres closes)':'position de repos physiologique non conforme (langue au palais et lèvres closes non obtenues)');
+ if(k==='odf'&&typo) ctx.push('typologie '+esc(typo));
+ if(k==='reed'&&repos) ctx.push(repos==='ok'?'position de repos conforme':'position de repos non conforme');
  const cs=[...document.querySelectorAll('#conseils input:checked')].map(c=>CONSEILS[c.dataset.c]);
- if(cs.length) ctx.push('des conseils ont été remis à l\'enfant et à sa famille : '+cs.join(' ; '));
- if(ef!=='Aucun'&&k!=='orl') ctx.push('un éducateur fonctionnel ('+esc(ef)+') a été prescrit (1 à 2 h par jour et la nuit)'+(ctrl?', avec un contrôle prévu le '+fmtDate(ctrl):''));
- const ctxP=ctx.length?`<h4>Éléments complémentaires :</h4><p>À noter : ${ctx.join(' ; ')}.</p>`:'';
+ if(cs.length) ctx.push('conseils remis : '+cs.join(', '));
+ if(ef!=='Aucun'&&k!=='orl') ctx.push(esc(ef)+' prescrit'+(ctrl?', contrôle le '+fmtDate(ctrl):''));
+ const ctxP=ctx.length?`<p><b>Déjà fait :</b> ${ctx.join(' ; ')}.</p>`:'';
 
- // croisements
  const cross=[];
  KEYS.filter(o=>o!==k&&E[o].trig).forEach(o=>{
-  if(o==='orl') cross.push("Un bilan ORL est également préconisé en parallèle en raison de signes ventilatoires ou du sommeil"+(k==='reed'?", afin de lever un éventuel obstacle ventilatoire avant ou pendant la rééducation.":"."));
-  if(o==='odf') cross.push("Un avis orthodontique est également sollicité"+(k==='orl'?" pour des anomalies crânio-faciales associées.":"."));
-  if(o==='reed') cross.push("Un bilan oro-myofonctionnel est également demandé pour des déséquilibres fonctionnels associés.");
+  cross.push(o==='orl'?'un avis ORL':o==='odf'?'un avis orthodontique':'un bilan oro-myofonctionnel');
  });
+ const crossP=cross.length?`<p>Par ailleurs, ${cross.join(' et ')} ${cross.length>1?'sont':'est'} demandé${cross.length>1?'s':''}.</p>`:'';
  const copie=$('#f-med').value.trim();
  const head=(pn?esc(pn):ph('Dr [Votre nom]'));
  return `
@@ -596,19 +583,17 @@ function genLetter(k,E){
  <div class="l-meta"><p>Le ${date}${dest?'<br>À l’attention du '+esc(dest):''}</p></div>
  <p><b>Objet :</b> ${esc(S.objet)}</p>
  <p>Cher(e) Confrère,</p>
- <p>J’ai reçu ce jour en consultation de prévention bucco-dentaire <b>${name?esc(name):ph('[Nom Prénom du patient]')}</b>, ${age?'âgé(e) de '+esc(age):ph('âgé(e) de [Âge]')}${motifTxt}.</p>
- <p>${esc(S.intro)}</p>
+ <p>Je vous adresse <b>${name?esc(name):ph('[Nom Prénom du patient]')}</b>, ${age?'âgé(e) de '+esc(age):ph('âgé(e) de [Âge]')}, vu(e) ce jour en consultation de prévention.</p>
+ <h4>Signes repérés :</h4>
  ${body}
  <h4>Motif de l’adressage :</h4>
- <p>${reasonFor(k,E)}</p>
- <p>${request}</p>
+ <p>${reasonFor(k,E)} ${request}</p>
  ${ctxP}
- ${cross.length?'<p>'+cross.join(' ')+'</p>':''}
- <p>Je reste à votre entière disposition pour échanger sur l’évolution du patient et coordonner la suite de son parcours de soins${k==='reed'?", notamment si la prescription d'un éducateur fonctionnel s'avère pertinente en appui de votre travail":''}.</p>
+ ${crossP}
  <p>Confraternellement,</p>
  <p>${head}</p>
  ${copie?`<p style="font-size:.9rem">Copie à : ${esc(copie)}</p>`:''}
- <div class="l-foot">Repérage réalisé selon la grille de synthèse et l’arbre décisionnel du guide « L’éducation fonctionnelle » (Objectif Prévention, UFSBD / SFODF, novembre 2026). Courrier établi à partir d’un questionnaire de dépistage clinique (aide à la décision) : il ne constitue pas un diagnostic. Document confidentiel couvert par le secret professionnel.</div>`;
+ <div class="l-foot">Repérage selon le guide UFSBD / SFODF « L’éducation fonctionnelle » (2026). Aide à la décision, ne constitue pas un diagnostic. Document confidentiel.</div>`;
 }
 
 /* ---------- Événements ---------- */
