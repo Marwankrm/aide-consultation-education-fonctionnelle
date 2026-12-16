@@ -160,6 +160,26 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 #paper .ph{background:#fff6d6;border-radius:3px;padding:0 3px}
 @media(max-width:640px){#paper{padding:26px 20px}.paper-wrap{padding:10px}}
 
+.dom-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 10px;padding-bottom:10px;border-bottom:2px solid var(--brand-deep)}
+.dom-head h3{margin:0;font-weight:650;letter-spacing:-.02em;font-size:1.15rem}
+.meter.sm{font-size:.72rem;padding:4px 12px}
+.meter.mid{background:#fff6e0;color:#8a5a00}
+.grp{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:18px 0 4px}
+.grp.alert{color:var(--danger)}
+.item .grow{flex:1;min-width:0}
+.item.alert.on{background:linear-gradient(90deg,var(--danger-bg),transparent);box-shadow:inset 4px 0 0 var(--danger)}
+details.ask summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--brand-strong);margin-top:3px;list-style:none;display:inline-block}
+details.ask summary::-webkit-details-marker{display:none}
+details.ask summary::before{content:"＋ "}
+details.ask[open] summary::before{content:"− "}
+details.ask ul{margin:6px 0 4px;padding-left:18px;font-size:.85rem;color:var(--muted)}
+details.ask li{margin:3px 0}
+.chks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.chks{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px 14px 14px 5px;background:var(--surface-2);cursor:pointer;font-size:.9rem;font-weight:600;transition:.15s}
+.chk:hover{background:var(--brand-soft)}
+.chk input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+
 /* pied de page */
 .footer{margin-top:60px;background:var(--brand-deep);color:rgba(255,255,255,.78);border-radius:64px 8px 0 0;padding:40px 0 44px;font-size:.88rem}
 .footer strong{color:#fff}
@@ -196,7 +216,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     <p class="kicker">Dépistage &amp; orientation · CHU Dijon Bourgogne</p>
     <h1>Aide à la consultation — Éducation fonctionnelle</h1>
     <p class="lead">Repérez les signes en consultation, obtenez l’orientation recommandée et générez un courrier d’adressage motivé pour l’ORL, l’orthodontiste ou le rééducateur.</p>
-    <div class="hero-chips"><span>🌬️ Ventilation &amp; sommeil</span><span>🦴 Crânio-facial</span><span>👅 Oro-myofacial</span></div>
+    <div class="hero-chips"><span>🌬️ Ventilation &amp; sommeil</span><span>🦴 Structures crânio-faciales</span><span>👅 Oro-myofacial</span></div>
   </div>
 </section>
 <div class="wrap">
@@ -227,23 +247,27 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       <!-- Actions -->
       <section class="card" id="actions">
         <h2><span class="chip-ic">✨</span> 4. Actions au fauteuil &amp; conseils aux parents</h2>
-        <p class="sub">Dispositifs EF Line (Orthoplus). Ces éléments sont repris dans les courriers lorsqu’ils sont renseignés.</p>
-        <div class="grid2">
-          <div class="f">Conseils remis <span class="n">(hygiène nasale, mastication, arrêt tétine)</span>
-            <div class="toggle-row" style="margin-top:8px"><div class="seg" id="seg-conseils"><button type="button" data-v="0" class="sel-no">Non</button><button type="button" data-v="1">Oui</button></div></div>
-          </div>
+        <p class="sub">Conseils simples au fauteuil (prévention / interception) et dispositifs EF Line (Orthoplus). Ces éléments sont repris dans les courriers lorsqu’ils sont renseignés.</p>
+        <div class="f" style="margin-bottom:6px">Conseils remis</div>
+        <div class="chks" id="conseils">
+          <label class="chk"><input type="checkbox" data-c="vent"><span>Ventilation : hygiène nasale, mouchage, ventilation nasale</span></label>
+          <label class="chk"><input type="checkbox" data-c="succ"><span>Succion / parafonctions : conscientisation, arrêt progressif</span></label>
+          <label class="chk"><input type="checkbox" data-c="mast"><span>Mastication : alimentation variée et plus « dure »</span></label>
+          <label class="chk"><input type="checkbox" data-c="repos"><span>Position de repos : langue au palais, lèvres closes</span></label>
+        </div>
+        <div class="grid2" style="margin-top:18px">
           <label class="f">Éducateur fonctionnel prescrit
-            <select class="inp" id="f-ef"><option>Aucun</option><option>EF Kid</option><option>EF Start</option><option>EF Profil</option><option>Autre</option></select>
+            <select class="inp" id="f-ef"><option>Aucun</option><option>EF Kid</option><option>EF T Pro</option><option>EF Start</option><option>EF Profil</option><option>EF T Slim</option><option>EF Classe II</option><option>EF Classe III</option><option>EF Guide</option><option>EF Spécifique (Intercepteur labial / Exerlangue)</option><option>EF TMJ</option><option>Autre</option></select>
           </label>
           <label class="f">Typologie faciale observée
-            <select class="inp" id="f-typo"><option value="">Non renseignée</option><option>Mésofaciale</option><option>Dolichofaciale</option><option>Brachyfaciale</option></select>
+            <select class="inp" id="f-typo"><option value="">Non renseignée</option><option value="mésofaciale (normodivergente)">Méso : étage nasal = étage buccal (équilibré)</option><option value="dolichofaciale (hyperdivergente)">Dolicho : étage buccal &gt; étage nasal (+ haut, – large)</option><option value="brachyfaciale (hypodivergente)">Brachy : étage buccal &lt; étage nasal (+ large, – haut)</option></select>
           </label>
           <label class="f">Position de repos physiologique <span class="n">(langue au palais + lèvres closes)</span>
             <select class="inp" id="f-repos"><option value="">Non évaluée</option><option value="ok">Conforme</option><option value="ko">Non conforme</option></select>
           </label>
-          <label class="f">Contrôle prévu <span class="n">(4-6 semaines)</span><input class="inp" id="f-ctrl" type="date" autocomplete="off"></label>
-          <div class="f">Rythme <div class="agebox" style="background:var(--mint);color:var(--teal-d)">1-2 h/jour + nuit</div></div>
+          <label class="f">Contrôle prévu <span class="n">(toutes les 4 à 6 semaines)</span><input class="inp" id="f-ctrl" type="date" autocomplete="off"></label>
         </div>
+        <p class="note">Éducateur fonctionnel : 1 à 2 h dans la journée et toute la nuit, associé à de courts exercices de rééducation. L’observance conditionne le résultat.</p>
       </section>
 
       <!-- Letters -->
@@ -281,7 +305,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       <div class="card">
         <div class="parcours p0" id="parcours"></div>
         <div id="sp-list" style="margin-top:8px"></div>
-        <p class="note">Seuils : ORL = pauses respiratoires nocturnes <b>ou</b> ≥ 2 signes · ODF = dès 1 signe · Rééducateur = ≥ 2 signes.</p>
+        <p class="note"><b>Seuils (grille de synthèse)</b> · Ventilation : ≥ 2 alertes → ORL · Sommeil : ≥ 1 alerte → ORL + médecin du sommeil · Structures : ≥ 1 alerte → orthodontiste · Fonctions : ≥ 2 alertes → rééducateur. Parcours d’après l’arbre décisionnel.</p>
         <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn danger sm" id="b-reset" type="button">🗑️ Nouveau patient (tout effacer)</button>
         </div>
@@ -289,151 +313,139 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     </aside>
   </div>
 </div>
-  <footer class="footer"><div class="wrap"><p><strong>Usage professionnel.</strong> Outil d’aide à la consultation : il ne remplace ni le jugement clinique du praticien, ni les recommandations officielles en vigueur.</p><p class="muted">Inspiré de la fiche « Aide à la consultation — Éducation fonctionnelle » (UFSBD / SFODF). Aucune donnée patient n’est collectée.</p></div></footer>
+  <footer class="footer"><div class="wrap"><p><strong>Usage professionnel.</strong> Outil d’aide à la consultation : il ne remplace ni le jugement clinique du praticien, ni les recommandations officielles en vigueur.</p><p class="muted">Contenu d’après le guide « L’éducation fonctionnelle » (Objectif Prévention, UFSBD / SFODF, avec Orthoplus, novembre 2026). Aucune donnée patient n’est collectée.</p></div></footer>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
 'use strict';
-/* ---------- Données cliniques ---------- */
-const SPECS = {
- orl:{
-  icon:'🌬️', num:1, title:'Ventilation & sommeil', target:'Cible ORL', tab:'ORL', who:'ORL',
-  rule:'Avis ORL recommandé si pauses respiratoires nocturnes (1 signe suffit) ou si 2 signes ou plus sont repérés.',
-  objet:"Demande de bilan ORL dans le cadre d'un dépistage fonctionnel",
-  intro:"Lors de l'anamnèse et de l'examen clinique de la sphère oro-faciale, j'ai relevé les signes d'alerte suivants concernant la ventilation et le sommeil :",
-  request:"Une ventilation nasale optimale étant un prérequis indispensable à l'équilibre des fonctions oro-faciales et à la croissance crânio-faciale, je vous l'adresse afin d'évaluer la perméabilité de ses voies aériennes supérieures et d'envisager la prise en soins adaptée avant toute rééducation myofonctionnelle.",
-  items:[
-   {id:'o1',label:'Ventilation orale/mixte ou lèvres ouvertes au repos',hint:'Bouche ouverte jour/nuit',
-    letter:"Une ventilation orale ou mixte persistante avec inocclusion labiale au repos",
-    why:"Elle traduit souvent un obstacle à la respiration nasale (hypertrophie adénoïdo-amygdalienne, rhinite) et favorise à terme une croissance faciale verticale, un palais étroit et une posture linguale basse."},
-   {id:'o2',label:"Congestion nasale fréquente / signes d'allergie",hint:'Rhinite, éternuements, asthme',
-    letter:"Une obstruction / congestion nasale fréquente ou un terrain allergique évocateur",
-    why:"Une obstruction nasale chronique empêche la ventilation nasale et entretient la respiration buccale ; une cause obstructive ou allergique est à rechercher et à traiter."},
-   {id:'o3',label:'Hypertrophie amygdalienne clinique',hint:'Grades 3 ou 4 de Friedman',
-    letter:"Une hypertrophie amygdalienne clinique (grade 3 ou 4 de Friedman)",
-    why:"Elle réduit le calibre des voies aériennes supérieures et constitue un facteur majeur de ronflement et de troubles respiratoires du sommeil chez l'enfant."},
-   {id:'o4',label:'Pauses respiratoires nocturnes',hint:'1 signe = Contrôle ORL / Sommeil',alert:true,
-    letter:"Des pauses respiratoires nocturnes ou reprises inspiratoires rapportées par les parents",
-    why:"Signe d'alerte évocateur d'un syndrome d'apnées obstructives du sommeil (SAOS) de l'enfant : il justifie à lui seul un avis ORL et, si besoin, une exploration du sommeil."},
-   {id:'o5',label:'Ronflements réguliers / respiration bruyante',hint:'Nuit et/ou siestes',
-    letter:"Des ronflements réguliers ou une respiration nocturne bruyante",
-    why:"Un ronflement habituel témoigne d'une résistance au passage de l'air pendant le sommeil et peut constituer le premier stade d'un trouble respiratoire obstructif."},
-   {id:'o6',label:'Sommeil agité, sueurs nocturnes, réveils, énurésie',hint:'Sommeil non réparateur',
-    letter:"Un sommeil agité (transpiration nocturne, réveils fréquents ou énurésie)",
-    why:"Ces manifestations sont fréquemment associées à une fragmentation du sommeil par effort respiratoire nocturne ; leur association à d'autres signes renforce la suspicion."},
-   {id:'o7',label:'Fatigue au réveil, somnolence ou troubles attentionnels',hint:'Agitation, difficultés scolaires',
-    letter:"Un retentissement diurne (fatigue au réveil, somnolence ou troubles de l'attention)",
-    why:"Un sommeil non réparateur se traduit le jour par de la fatigue, de l'agitation ou des difficultés scolaires : ce retentissement est un élément de gravité à prendre en compte."}
+/* =====================================================================
+   Contenu d'après « L'éducation fonctionnelle » — Objectif Prévention
+   (UFSBD / SFODF, avec Orthoplus), novembre 2026 :
+   pages 5-7 « En consultation, quoi repérer ? », page 8 grille de synthèse,
+   page 9 arbre décisionnel, pages 10-15 « À qui adresser et pourquoi ? »
+   ===================================================================== */
+const DOMAINS = {
+ vent:{name:'Ventilation',thr:2,rule:"≥ 2 signes d'alerte : contrôle ORL",act:"un contrôle ORL dès 2 signes d'alerte",
+  signs:[
+   {id:'v1',label:'Ventilation orale ou mixte persistante',ask:["L'enfant a-t-il tendance à garder la bouche ouverte, en journée et/ou pendant le sommeil ?"],
+    letter:'Une ventilation orale ou mixte persistante',why:"La ventilation nasale stricte, de jour comme de nuit, est la ventilation physiologique ; une ventilation orale ou mixte est dite « dyspraxique » et conditionne l'ensemble des fonctions oro-faciales."},
+   {id:'v2',label:'Lèvres ouvertes au repos',ask:["Au repos, les lèvres restent-elles spontanément entrouvertes ?","Paraissent-elles hypotoniques, larges ou sèches ?"],
+    letter:'Des lèvres entrouvertes au repos (incompétence labiale)',why:"Marqueur clinique fréquent d'une ventilation orale et d'une hypotonie labiale, souvent associé à une posture linguale basse."},
+   {id:'v3',label:'Congestion nasale fréquente',ask:["L'enfant est-il souvent congestionné ou enrhumé ? Sait-il se moucher seul ?","Bénéficie-t-il d'un suivi ORL ? A-t-il ou a-t-il eu un traitement médicamenteux pour des troubles ORL ou respiratoires ?","A-t-il déjà consulté un allergologue ? Existe-t-il un terrain allergique familial ?"],
+    letter:'Une congestion nasale fréquente',why:"Même sans obstacle anatomique majeur, une obstruction nasale fonctionnelle limite le passage de l'air par le nez et favorise une ventilation orale qui s'installe dans le temps."},
+   {id:'v4',label:"Signes évocateurs d'allergie",ask:["Éternuements répétés, congestion nasale chronique, écoulement nasal, toux ou sifflements respiratoires ?","A-t-il ou a-t-il eu de l'asthme ?"],
+    letter:"Des signes évocateurs d'allergie (éternuements, rhinorrhée, toux, sifflements ou asthme)",why:"Une allergie respiratoire ou un asthme a un impact sur la ventilation nasale et la qualité du sommeil ; en cas de doute, un bilan spécialisé (ORL, pneumologue, allergologue) est préférable."},
+   {id:'v5',label:'Hypertrophie amygdalienne suspectée ou connue',ask:["L'examen clinique évoque-t-il une hypertrophie amygdalienne ?","Classification de Friedman : 0 = luette et piliers visibles · 1 = amygdales cachées dans la loge · 2 = dépassent la loge · 3 = dépassent largement la loge sans se toucher sur la ligne médiane · 4 = jointes au niveau de la luette."],
+    letter:'Une hypertrophie amygdalienne suspectée ou connue',why:"Elle peut réduire le calibre des voies aériennes supérieures ; elle ne constitue pas à elle seule une indication chirurgicale, son retentissement devant être évalué par le médecin ORL."}
   ],
-  evalu(n,a){const p=!!a.o4;return{trig:p||n>=2,pause:p,n}},
-  reason(e){
-   const parts=[];
-   if(e.pause) parts.push("la présence de <b>pauses respiratoires nocturnes</b>, signe d'alerte qui suffit à lui seul à motiver un avis spécialisé");
-   if(e.n>=2) parts.push("l'<b>association de "+e.n+" signes</b> ventilatoires ou de sommeil (seuil d'adressage : 2 signes ou plus)");
-   if(!parts.length) return "Le seuil d'adressage n'est pas atteint ("+(e.n?"1 signe isolé":"aucun signe repéré")+") ; cette demande d'avis est formulée à titre de précaution.";
-   return "Cet adressage repose sur "+parts.join(" ainsi que sur ")+".";
-  }
- },
- odf:{
-  icon:'🦴', num:2, title:'Structures crânio-faciales', target:'Cible ODF', tab:'Orthodontiste', who:'orthodontiste (ODF)',
-  rule:"Avis ODF recommandé dès 1 signe repéré.",
+  alerts:[
+   {id:'va1',label:'Obstruction nasale persistante',letter:'Une obstruction nasale persistante',why:"Une obstruction chronique impose de rechercher une cause anatomique (cornets, végétations adénoïdes) ou inflammatoire avant d'entreprendre une rééducation oro-myofonctionnelle."},
+   {id:'va2',label:'Ventilation orale quasi permanente',letter:'Une ventilation orale quasi permanente',why:"Installée dans le temps, elle peut contribuer au maintien d'altérations des fonctions oro-faciales et de la croissance crânio-faciale."},
+   {id:'va3',label:'Hypertrophie amygdalienne associée à des symptômes respiratoires',letter:'Une hypertrophie amygdalienne associée à des symptômes respiratoires',why:"L'association d'amygdales volumineuses et de symptômes respiratoires évoque une obstruction des voies aériennes supérieures à explorer."},
+   {id:'va4',label:'Association à des troubles respiratoires du sommeil',letter:'Une association à des troubles respiratoires du sommeil',why:"Une ventilation orale associée à des troubles respiratoires du sommeil justifie un bilan ORL."}
+  ]},
+ somm:{name:'Sommeil',thr:1,rule:"≥ 1 signe d'alerte : contrôle ORL et médecin du sommeil",act:"un contrôle ORL et un avis du médecin du sommeil dès 1 signe d'alerte",
+  signs:[
+   {id:'s1',label:'Ronflements réguliers',ask:["L'enfant ronfle-t-il régulièrement ou présente-t-il une ventilation bruyante la nuit et/ou pendant les siestes ?"],letter:'Des ronflements réguliers',why:"Un ronflement habituel témoigne d'une résistance au passage de l'air pendant le sommeil."},
+   {id:'s2',label:'Respiration bruyante pendant le sommeil',ask:[],letter:'Une respiration bruyante pendant le sommeil',why:"Elle traduit un passage de l'air gêné pendant la nuit."},
+   {id:'s3',label:'Sommeil agité',ask:["Bouge-t-il beaucoup pendant la nuit ?","Présente-t-il des réveils fréquents ou des cauchemars réguliers ?"],letter:'Un sommeil agité',why:"Il est fréquemment associé à une fragmentation du sommeil par effort respiratoire nocturne."},
+   {id:'s4',label:'Transpiration nocturne importante',ask:["L'enfant transpire-t-il beaucoup pendant son sommeil ou a-t-il tendance à se découvrir fréquemment ?"],letter:'Une transpiration nocturne importante',why:"Elle peut traduire un effort respiratoire pendant le sommeil."},
+   {id:'s5',label:'Réveils nocturnes fréquents',ask:[],letter:'Des réveils nocturnes fréquents',why:"Ils témoignent d'un sommeil non réparateur."},
+   {id:'s6',label:"Difficultés d'endormissement",ask:["S'endort-il facilement le soir ou, au contraire, lutte-t-il contre l'endormissement ?"],letter:"Des difficultés d'endormissement",why:"Elles participent au tableau de sommeil de mauvaise qualité."},
+   {id:'s7',label:'Énurésie ou nycturie',ask:["Présente-t-il une énurésie nocturne ?","Se réveille-t-il pendant la nuit pour uriner ? Boit-il régulièrement la nuit ?"],letter:'Une énurésie ou une nycturie',why:"Elles sont fréquemment associées à des troubles respiratoires du sommeil."},
+   {id:'s8',label:'Fatigue ou somnolence diurne',ask:["L'enfant paraît-il fatigué au réveil ?"],letter:'Une fatigue ou une somnolence diurne',why:"Retentissement diurne d'un sommeil non réparateur."},
+   {id:'s9',label:"Troubles de l'attention, de la concentration ou du comportement",ask:["Rencontre-t-il des difficultés dans les apprentissages ?","Présente-t-il une agitation inhabituelle ou des difficultés à se poser et à se concentrer ?","Des troubles neurodéveloppementaux (TDAH…) ont-ils été suspectés ou diagnostiqués ?"],letter:"Des troubles de l'attention, de la concentration ou du comportement",why:"Ils peuvent être le reflet d'un sommeil de mauvaise qualité et sont à replacer dans leur contexte."}
+  ],
+  alerts:[
+   {id:'sa1',label:'Pauses respiratoires observées',ask:["Les parents ont-ils déjà observé des pauses respiratoires ou des reprises inspiratoires marquées pendant le sommeil ?","Ont-ils également remarqué des grincements dentaires nocturnes ?"],letter:'Des pauses respiratoires observées pendant le sommeil',why:"Signe d'alerte évocateur d'un syndrome d'apnées obstructives du sommeil de l'enfant : il justifie à lui seul un contrôle ORL et un avis du médecin du sommeil."},
+   {id:'sa2',label:"Reprises inspiratoires marquées / sensation d'étouffement",letter:"Des reprises inspiratoires marquées ou une sensation d'étouffement",why:"Elles traduisent des efforts respiratoires nocturnes importants."},
+   {id:'sa3',label:'Ronflements fréquents associés à une ventilation orale nocturne',letter:'Des ronflements fréquents associés à une ventilation orale nocturne',why:"Cette association oriente vers une obstruction des voies aériennes supérieures pendant le sommeil."},
+   {id:'sa4',label:'Retentissement diurne important',letter:'Un retentissement diurne important',why:"Un retentissement scolaire, comportemental ou une somnolence marquée est un élément de gravité à prendre en compte."}
+  ]},
+ stru:{name:'Structures crânio-faciales',thr:1,rule:"≥ 1 signe d'alerte : avis orthodontique",act:"un avis orthodontique dès 1 signe d'alerte",
+  signs:[
+   {id:'t1',label:'Asymétrie faciale / déviation du menton',ask:[],letter:'Une asymétrie faciale ou une déviation du menton',why:"Elle peut traduire une déviation mandibulaire fonctionnelle ou une asymétrie de croissance à évaluer."},
+   {id:'t2',label:'Profil convexe ou concave',ask:[],letter:'Un profil convexe ou concave',why:"Il oriente vers un décalage sagittal des bases osseuses."},
+   {id:'t3',label:'Rétrognathie ou prognathie mandibulaire suspectée',ask:[],letter:'Une rétrognathie ou une prognathie mandibulaire suspectée',why:"Anomalie sagittale à objectiver par le bilan orthodontique."},
+   {id:'t4',label:'Tendance faciale verticale ou horizontale marquée',ask:["Typologie : méso (étage nasal = étage buccal, croissance équilibrée) · dolicho (étage buccal > étage nasal, croissance verticale dominante) · brachy (étage buccal < étage nasal, croissance horizontale dominante)."],letter:'Une tendance faciale verticale ou horizontale marquée',why:"La typologie faciale oriente le pronostic de croissance et le choix des dispositifs."},
+   {id:'t5',label:'Incompétence labiale au repos',ask:[],letter:'Une incompétence labiale au repos',why:"Elle est souvent associée à une ventilation orale et à des malpositions de repos."}
+  ],
+  alerts:[
+   {id:'ta1',label:'Palais étroit',ask:["Palais étroit ou ogival (par opposition à un palais rond, large ou en U).","Arcade étroite : absence de diastèmes, encombrement antérieur."],letter:'Un palais étroit (insuffisance transversale)',why:"Marqueur d'insuffisance transversale du maxillaire, souvent associé à la ventilation orale et à la posture linguale basse ; l'interception est d'autant plus efficace que la croissance est active."},
+   {id:'ta2',label:'Béance antérieure',ask:["Sens vertical : béance antérieure."],letter:'Une béance antérieure',why:"Anomalie du sens vertical fréquemment entretenue par une dysfonction (interposition linguale, succion, ventilation orale) dont la cause doit être recherchée."},
+   {id:'ta3',label:'Supraclusion',ask:["Sens vertical : recouvrement incisif augmenté."],letter:'Une supraclusion (recouvrement incisif augmenté)',why:"Anomalie du sens vertical dont l'évolution et le retentissement sur la croissance doivent être évalués."},
+   {id:'ta4',label:'Tendance classe II ou classe III',ask:["Sens antéropostérieur : classe II ou classe III dentaire.","À la panoramique : rhizalyse inhabituelle des deuxièmes molaires temporaires liée à l'éruption des premières molaires permanentes ?"],letter:'Une tendance à la classe II ou à la classe III dentaire',why:"Un décalage sagittal repéré tôt permet de choisir le moment optimal d'une prise en soins interceptive."},
+   {id:'ta5',label:'Surplomb augmenté ou inversé',ask:["Surplomb augmenté : proalvéolie / biproalvéolie, incisives en éventail.","Surplomb inversé : occlusion inversée antérieure. Rétrusion incisive : version linguale / rétroalvéolie. Rétrognathie / prognathie."],letter:'Un surplomb augmenté ou inversé',why:"Un surplomb augmenté expose les incisives aux traumatismes et peut traduire une dysfonction ; un surplomb inversé évoque une classe III à évaluer précocement."},
+   {id:'ta6',label:'Occlusion inversée antérieure ou postérieure',ask:["Sens transversal : occlusion inversée latérale (uni ou bilatérale)."],letter:'Une occlusion inversée antérieure ou postérieure',why:"Un articulé croisé, surtout avec déviation mandibulaire, peut retentir sur la croissance et la symétrie faciale ; sa correction précoce est généralement recommandée."}
+  ]},
+ fonc:{name:'Fonctions oro-myofaciales',thr:2,rule:"≥ 2 signes d'alerte : évaluation spécialisée (kinésithérapeute ou orthophoniste formé)",act:"une évaluation spécialisée (kinésithérapeute ou orthophoniste formé en rééducation oro-myofonctionnelle) dès 2 signes d'alerte",
+  signs:[
+   {id:'f1',label:'Posture linguale basse ou interposition linguale',ask:["Au repos, la langue est-elle visible entre les dents ?","Envahit-elle le secteur incisif et/ou les bords occlusaux latéraux ?"],letter:'Une posture linguale basse ou une interposition linguale',why:"Une langue qui ne repose pas au palais prive le maxillaire de son moteur de croissance transversale et favorise l'étroitesse palatine ainsi que la ventilation orale."},
+   {id:'f2',label:'Déglutition atypique suspectée',ask:["Observer la déglutition salivaire, éventuellement lèvres légèrement entrouvertes.","Existe-t-il une interposition linguale, une contraction excessive des lèvres ou du menton, une projection de la tête, une langue visible en position antérieure au moment de la déglutition ?"],letter:'Une déglutition atypique suspectée',why:"Des déglutitions répétées avec interposition linguale exercent des forces anormales sur les arcades et peuvent compromettre la stabilité d'un traitement orthodontique."},
+   {id:'f3',label:'Difficultés alimentaires / sélectivité des textures',ask:["L'enfant présente-t-il une sélectivité alimentaire ? Accepte-t-il les textures dures et fibreuses adaptées à son âge ?","Alimentation du nourrisson difficile : adaptation du lait, abandon de l'allaitement, reflux gastro-œsophagien, coliques ?","Pendant les repas : mange-t-il la bouche ouverte ? mastication bruyante ? facilement distrait ? rapidement ou très lentement ?"],letter:'Des difficultés alimentaires ou une sélectivité des textures',why:"Une mastication pauvre prive les maxillaires d'une stimulation nécessaire à leur croissance et peut révéler un déséquilibre fonctionnel."},
+   {id:'f4',label:'Trouble articulatoire de type sigmatisme',ask:["L'enfant est-il facilement intelligible ?","Sigmatisme antérieur : antériorisation des sons ch > s et j > z, langue visible sur t, d, n ; interposition linguale lors de la phonation.","Sigmatisme latéral : fuite d'air latérale sur certains phonèmes (chuintement : s, z, ch, j)."],letter:'Un trouble articulatoire de type sigmatisme',why:"Le sigmatisme est le plus souvent lié à une position linguale inadaptée et relève d'une prise en charge rééducative."},
+   {id:'f5',label:'Parafonctions persistantes : succion, mordillements, interposition…',ask:["L'enfant conserve-t-il une habitude de succion : tétine, pouce, autre doigt ou doudou ? Succion de structures intra-orales : langue, lèvres ou joues ?","Tendance à mordiller des objets ou ses vêtements, à porter fréquemment des objets à la bouche, à se lécher régulièrement les lèvres ? Irritation périorale évocatrice d'un pourléchage ?","À noter : certaines parafonctions intra-orales sont discrètes et peuvent passer inaperçues."],letter:"Des parafonctions persistantes (succion, mordillements, interposition…)",why:"Au-delà de 3 ans, la succion non nutritive entretient des déformations dento-squelettiques et des schémas moteurs inadaptés."},
+   {id:'f6',label:'Bruxisme rapporté',ask:[],letter:'Un bruxisme rapporté',why:"À replacer dans son contexte fonctionnel (ventilation, sommeil, parafonctions)."},
+   {id:'f7',label:'Mobilité linguale réduite / frein lingual restrictif suspecté',ask:["À l'examen : le frein paraît-il anatomiquement court ? La langue prend-elle une forme en cœur à la protrusion ? L'élévation linguale paraît-elle limitée ? Des tensions apparaissent-elles lors de l'élévation manuelle ? L'ouverture buccale avec l'apex lingual maintenu au palais est-elle nettement réduite par rapport à l'ouverture maximale ?","Attention : l'aspect anatomique du frein ne suffit pas à conclure à une restriction fonctionnelle ; l'évaluation (outil TABBY) tient compte de la mobilité linguale et du retentissement fonctionnel."],letter:'Une mobilité linguale réduite ou une suspicion de frein lingual restrictif',why:"Un frein restrictif peut empêcher l'élévation de la langue, donc la posture haute, la déglutition efficace et parfois l'articulation."}
+  ],
+  alerts:[
+   {id:'fa1',label:'Limitation importante de la mobilité linguale avec retentissement fonctionnel',letter:'Une limitation importante de la mobilité linguale avec retentissement fonctionnel',why:"Le retentissement fonctionnel (posture, déglutition, alimentation, articulation) justifie une évaluation spécialisée."},
+   {id:'fa2',label:'Malposition linguale persistante associée à une anomalie dento-alvéolaire',letter:'Une malposition linguale persistante associée à une anomalie dento-alvéolaire',why:"La persistance de la malposition entretient la dysmorphose et en compromet la stabilité."},
+   {id:'fa3',label:'Parafonction importante ou persistante avec retentissement clinique',letter:'Une parafonction importante ou persistante avec retentissement clinique',why:"Une parafonction installée et visible cliniquement nécessite une prise en charge rééducative."}
+  ]}
+};
+const SPECS = {
+ orl:{icon:'🌬️',num:1,title:'Ventilation & sommeil',target:'Cible ORL',tab:'ORL',domains:['vent','somm'],
+  objet:"Demande de bilan ORL dans le cadre d'un dépistage fonctionnel",
+  intro:"Lors de l'anamnèse et de l'examen clinique de la sphère oro-faciale, j'ai relevé les éléments suivants concernant la ventilation et le sommeil :",
+  request:"Une ventilation nasale efficace étant un prérequis à l'équilibre des fonctions oro-faciales et à la croissance crânio-faciale, je vous l'adresse afin de rechercher une obstruction anatomique (nez, végétations adénoïdes, amygdales, frein lingual, morphologie palatine) ou fonctionnelle (rhinite inflammatoire ou allergique, congestion nasale chronique) et d'envisager la prise en soins médicale ou chirurgicale adaptée, avant ou en complément d'une rééducation oro-myofonctionnelle."},
+ odf:{icon:'🦴',num:2,title:'Structures crânio-faciales',target:'Cible ODF',tab:'Orthodontiste',domains:['stru'],
   objet:"Demande d'avis orthodontique interceptif et fonctionnel",
   intro:"L'examen clinique des structures crânio-faciales et de l'occlusion a mis en évidence les éléments suivants :",
-  request:"Dans le cadre d'une approche préventive et interceptive visant à accompagner harmonieusement sa croissance dento-maxillaire, je vous l'adresse afin d'établir un bilan orthodontique complet et de juger de l'opportunité d'une prise en soins précoce.",
-  items:[
-   {id:'g1',label:'Palais étroit ou ogival (insuffisance transversale)',hint:'Dès 1 signe = Avis ODF',
-    letter:"Une étroitesse maxillaire / un palais ogival",
-    why:"Marqueur d'insuffisance transversale du maxillaire, souvent associé à la ventilation orale et à la posture linguale basse ; l'interception est d'autant plus efficace que la croissance est active."},
-   {id:'g2',label:'Béance antérieure (infraclusion incisive)',hint:'Sens vertical',
-    letter:"Une béance antérieure",
-    why:"Anomalie du sens vertical fréquemment entretenue par une interposition linguale, une succion ou une ventilation orale : la cause fonctionnelle doit être recherchée en parallèle de tout traitement mécanique."},
-   {id:'g3',label:'Supraclusion (recouvrement incisif augmenté)',hint:'Sens vertical',
-    letter:"Une supraclusion (recouvrement incisif augmenté)",
-    why:"Anomalie du sens vertical dont l'évolution et le retentissement sur la croissance et la fonction mandibulaire méritent d'être évalués."},
-   {id:'g4',label:'Tendance Classe II ou Classe III',hint:'Décalage sagittal / profil',
-    letter:"Une tendance à la Classe II ou Classe III dentaire / squelettique",
-    why:"Un décalage sagittal repéré tôt permet d'orienter vers une orthopédie dento-faciale interceptive, dont le moment optimal dépend de la croissance et du type de décalage."},
-   {id:'g5',label:'Surplomb augmenté (proalvéolie) ou inversé',hint:'Incisives en éventail',
-    letter:"Un surplomb augmenté (proalvéolie) ou inversé",
-    why:"Un surplomb augmenté expose les incisives aux traumatismes et peut traduire une dysfonction (succion, interposition) ; un surplomb inversé évoque une Classe III à évaluer précocement."},
-   {id:'g6',label:'Occlusion inversée antérieure ou latérale',hint:'Articulé croisé / déviation',
-    letter:"Une occlusion inversée antérieure ou latérale",
-    why:"Un articulé croisé, surtout avec déviation mandibulaire, peut retentir sur la croissance et la symétrie faciale ; sa correction précoce est généralement recommandée."}
-  ],
-  evalu(n){return{trig:n>=1,n}},
-  reason(e){
-   if(e.trig) return "Cet adressage repose sur la présence de <b>"+e.n+" signe"+(e.n>1?"s":"")+" crânio-facial"+(e.n>1?"aux":"")+"</b> (un seul signe suffit à recommander un avis orthodontique).";
-   return "Aucun signe crânio-facial n'est coché à ce jour ; cette demande d'avis est formulée à titre de précaution.";
-  }
- },
- reed:{
-  icon:'👅', num:3, title:'Fonctions oro-myofaciales', target:'Rééducateur', tab:'Rééducateur', who:'rééducateur',
-  rule:'Avis kiné / orthophoniste recommandé si 2 signes ou plus sont repérés.',
+  request:"Dans le cadre d'une démarche préventive et interceptive visant à accompagner harmonieusement sa croissance dento-maxillaire, je vous l'adresse afin d'établir un bilan orthodontique complet et de juger de l'opportunité d'une prise en soins précoce, associée à une éducation fonctionnelle."},
+ reed:{icon:'👅',num:3,title:'Fonctions oro-myofaciales',target:'Rééducateur',tab:'Rééducateur',domains:['fonc'],
   objet:"Demande de bilan et rééducation oro-myofonctionnelle",
-  intro:"Lors de mon examen fonctionnel, j'ai observé plusieurs déséquilibres oro-myofonctionnels nécessitant une prise en soins spécialisée :",
-  request:"Afin de normaliser durablement ses schémas moteurs (postures de repos, ventilation, déglutition, mastication) et de prévenir l'ancrage de dysmorphoses dento-maxillaires, je vous l'adresse pour un bilan oro-myofonctionnel et une rééducation adaptée.",
-  items:[
-   {id:'k1',label:'Posture linguale basse ou interdentaire au repos',hint:'Langue visible entre les dents',
-    letter:"Une posture linguale basse ou interdentaire au repos",
-    why:"Une langue qui ne repose pas au palais prive le maxillaire de son moteur de croissance transversale et favorise l'étroitesse palatine ainsi que la ventilation buccale."},
-   {id:'k2',label:'Déglutition atypique suspectée',hint:'Interposition, contraction lèvres',
-    letter:"Une déglutition atypique (interposition linguale / contraction péri-orale)",
-    why:"Des déglutitions répétées avec interposition linguale exercent des forces anormales sur les arcades (béance, proalvéolie) et compromettent la stabilité d'un éventuel traitement orthodontique."},
-   {id:'k3',label:'Frein lingual restrictif suspecté',hint:'Langue en cœur / mobilité (TABBY)',
-    letter:"Une suspicion de frein lingual restrictif avec limitation de la mobilité",
-    why:"Un frein restrictif peut empêcher l'élévation de la langue, donc la posture haute, la déglutition efficace et parfois l'articulation ; l'évaluation fonctionnelle précise l'indication d'un éventuel geste."},
-   {id:'k4',label:'Trouble articulatoire (sigmatisme ant./lat.)',hint:'Zézaiement / chuintement',
-    letter:"Un trouble articulatoire de type sigmatisme",
-    why:"Le sigmatisme est le plus souvent lié à une position linguale inadaptée et relève d'une prise en charge orthophonique."},
-   {id:'k5',label:'Difficultés alimentaires / sélectivité des textures',hint:'Refus aliments durs et fibreux',
-    letter:"Des difficultés masticatoires / une sélectivité alimentaire envers les textures dures",
-    why:"Une mastication pauvre prive les maxillaires d'une stimulation nécessaire à leur croissance et peut révéler une hypotonie ou un trouble sensori-moteur oral."},
-   {id:'k6',label:'Parafonctions (succion > 3 ans, mordillements, bruxisme)',hint:'Arrêt tétine impératif < 3 ans',
-    letter:"La persistance de parafonctions (succion non nutritive, mordillements ou bruxisme)",
-    why:"Au-delà de 3 ans, la succion non nutritive entretient des déformations dento-squelettiques et des schémas moteurs inadaptés ; mordillements et bruxisme sont à replacer dans leur contexte fonctionnel."}
-  ],
-  evalu(n){return{trig:n>=2,n}},
-  reason(e){
-   if(e.trig) return "Cet adressage repose sur l'<b>association de "+e.n+" signes</b> oro-myofonctionnels (seuil d'adressage : 2 signes ou plus).";
-   return "Le seuil d'adressage n'est pas atteint ("+(e.n?"1 signe isolé":"aucun signe repéré")+") ; cette demande d'avis est formulée à titre de précaution.";
-  }
- }
+  intro:"Lors de mon examen fonctionnel, j'ai observé les déséquilibres oro-myofonctionnels suivants :",
+  request:"Afin de traiter les causes des dysfonctions (ventilation orale, parafonctions, malpositions de repos) et de normaliser durablement les fonctions oro-faciales (ventilation, positions de repos, déglutition, mastication, phonation), je vous l'adresse pour un bilan oro-myofonctionnel et, si nécessaire, une rééducation adaptée, en coordination avec les autres professionnels du parcours de soins."}
 };
 const KEYS=['orl','odf','reed'];
-const KEYMAP={orl:'orl',odf:'odf',reed:'reed'};
+const CONSEILS={vent:"ventilation (hygiène nasale, mouchage, ventilation nasale)",succ:"succion et parafonctions (conscientisation, arrêt progressif)",mast:"mastication (alimentation variée et plus « dure »)",repos:"position de repos physiologique (langue au palais, lèvres closes)"};
 
 /* ---------- État ---------- */
 const $=s=>document.querySelector(s);
-const answers={};         // id -> bool
-let conseils=false;
-let curTab='orl';
-const letters={orl:'',odf:'',reed:''};
-const edited={orl:false,odf:false,reed:false};
-KEYS.forEach(k=>SPECS[k].items.forEach(i=>answers[i.id]=false));
-
+const answers={}; let curTab='orl';
+const letters={orl:'',odf:'',reed:''}; const edited={orl:false,odf:false,reed:false};
+Object.values(DOMAINS).forEach(d=>[...d.signs,...d.alerts].forEach(i=>answers[i.id]=false));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const addDaysISO=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pad=n=>String(n).padStart(2,'0');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const addDaysISO=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const fmtDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y};
+const plur=(n,a,b)=>n+' '+(n>1?b:a);
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),3200)}
 
-/* ---------- Construction des questionnaires ---------- */
+/* ---------- Questionnaires ---------- */
+function itemHTML(i,alert){
+ const ask=(i.ask&&i.ask.length)?`<details class="ask"><summary>Que repérer ?</summary><ul>${i.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:'';
+ return `<div class="item ${alert?'alert':''}" id="it-${i.id}">
+   <div class="grow"><div class="t">${alert?'<span class="badge-alert">Alerte</span>':''}${esc(i.label)}</div>${ask}</div>
+   <div class="seg" data-id="${i.id}" role="group" aria-label="${esc(i.label)}"><button type="button" data-v="0" class="sel-no">Non</button><button type="button" data-v="1">Oui</button></div>
+  </div>`;
+}
 function buildQuestionnaires(){
  const host=$('#questionnaires');
  host.innerHTML=KEYS.map(k=>{const S=SPECS[k];return `
  <section class="card" id="q-${k}">
-  <div class="qhead">
-   <div class="l"><span class="chip-ic">${S.icon}</span><h2>${S.num}. ${S.title}</h2><span class="tag">${S.target}</span></div>
-   <span class="meter" id="m-${k}">✓ RAS — surveillance</span>
-  </div>
-  <div class="rule">🎯 ${S.rule}</div>
-  ${S.items.map(it=>`
-   <div class="item" id="it-${it.id}">
-    <div><div class="t">${it.alert?'<span class="badge-alert">Alerte</span>':''}${esc(it.label)}</div><div class="h">${esc(it.hint)}</div></div>
-    <div class="seg" data-id="${it.id}" role="group" aria-label="${esc(it.label)}"><button type="button" data-v="0" class="sel-no">Non</button><button type="button" data-v="1">Oui</button></div>
-   </div>`).join('')}
+  <div class="qhead"><div class="l"><span class="chip-ic">${S.icon}</span><h2>${S.num}. ${S.title}</h2><span class="tag">${S.target}</span></div><span class="meter" id="m-${k}"></span></div>
+  ${S.domains.map(dk=>{const D=DOMAINS[dk];return `
+   <div class="dom-head"><h3>${S.domains.length>1?D.name:'Signes à repérer'}</h3><span class="meter sm" id="md-${dk}"></span></div>
+   <div class="rule">🎯 <b>Si ${D.rule}</b></div>
+   <div class="grp">Signes à repérer</div>
+   ${D.signs.map(i=>itemHTML(i,false)).join('')}
+   <div class="grp alert">⚠️ Signes d’alerte nécessitant une vigilance particulière</div>
+   ${D.alerts.map(i=>itemHTML(i,true)).join('')}`}).join('')}
  </section>`}).join('');
  host.addEventListener('click',e=>{
   const b=e.target.closest('.seg button'); if(!b)return;
@@ -447,9 +459,28 @@ function refreshSeg(seg,on){
  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===on)));
 }
 
-/* ---------- Calculs ---------- */
-function count(k){return SPECS[k].items.filter(i=>answers[i.id]).length}
-function evals(){const r={};KEYS.forEach(k=>r[k]=SPECS[k].evalu(count(k),answers));return r}
+/* ---------- Calculs (grille de synthèse p.8, arbre décisionnel p.9) ---------- */
+function domState(dk){
+ const D=DOMAINS[dk];
+ const A=D.alerts.filter(i=>answers[i.id]).length, C=D.signs.filter(i=>answers[i.id]).length;
+ return {A,C,n:A+C,trig:A>=D.thr};
+}
+function specState(k){
+ const ds=SPECS[k].domains.map(dk=>({dk,...domState(dk)}));
+ const A=ds.reduce((a,d)=>a+d.A,0), C=ds.reduce((a,d)=>a+d.C,0);
+ return {ds,A,C,n:A+C,trig:ds.some(d=>d.trig)};
+}
+function evals(){const r={};KEYS.forEach(k=>r[k]=specState(k));return r}
+function parcours(E){
+ const A=KEYS.reduce((a,k)=>a+E[k].A,0), C=KEYS.reduce((a,k)=>a+E[k].C,0);
+ const concerned=KEYS.filter(k=>E[k].n>0);
+ const withAlert=KEYS.filter(k=>E[k].A>0);
+ if(A>=2) return {lvl:2,list:concerned};
+ if(A===1) return {lvl:1,list:withAlert};
+ if(C>=2) return {lvl:2,list:concerned};
+ if(C===1) return {lvl:1,list:concerned};
+ return {lvl:0,list:[]};
+}
 function ageInfo(){
  const dob=$('#f-dob').value, ref=$('#f-date').value||todayISO();
  if(!dob) return null;
@@ -457,8 +488,9 @@ function ageInfo(){
  let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(); if(b.getDate()<a.getDate()) m--;
  if(m<0) return null;
  const y=Math.floor(m/12), mm=m%12;
- let txt; if(y===0) txt=mm+' mois'; else if(y<3&&mm>0) txt=y+(y>1?' ans':' an')+' et '+mm+' mois'; else txt=y+(y>1?' ans':' an');
- return txt;
+ if(y===0) return mm+' mois';
+ if(y<3&&mm>0) return y+(y>1?' ans':' an')+' et '+mm+' mois';
+ return y+(y>1?' ans':' an');
 }
 function patientName(){
  const n=$('#f-nom').value.trim(); if(!n) return null;
@@ -466,92 +498,117 @@ function patientName(){
  return n;
 }
 
-/* ---------- Mise à jour de l'interface ---------- */
+/* ---------- Interface ---------- */
+function meterText(st,thrOk){
+ if(st.trig) return {cls:'warn',txt:'⚠️ '+plur(st.A,'alerte','alertes')+' · '+plur(st.C,'signe','signes')+' — avis recommandé'};
+ if(st.n) return {cls:'mid',txt:plur(st.A,'alerte','alertes')+' · '+plur(st.C,'signe','signes')+' — contrôle / surveillance'};
+ return {cls:'',txt:'✓ RAS — surveillance'};
+}
 function update(){
- const E=evals(); const trigs=KEYS.filter(k=>E[k].trig);
- // age
- const ag=ageInfo(); $('#age').textContent=ag?ag:'—';
- // meters
+ const E=evals(), P=parcours(E);
+ $('#age').textContent=ageInfo()||'—';
  KEYS.forEach(k=>{
-  const n=count(k),m=$('#m-'+k),tot=SPECS[k].items.length;
-  if(E[k].trig){m.className='meter warn';m.textContent='⚠️ '+n+' / '+tot+' — avis recommandé'}
-  else{m.className='meter';m.textContent=n?('✓ '+n+' / '+tot+' — sous le seuil'):'✓ RAS — surveillance'}
+  const m=$('#m-'+k), t=meterText(E[k]); m.className='meter '+t.cls; m.textContent=t.txt;
+  E[k].ds.forEach(d=>{const x=meterText(d), el=$('#md-'+d.dk); el.className='meter sm '+x.cls; el.textContent=x.txt});
  });
- // parcours
- const p=$('#parcours');
- if(trigs.length>=2){p.className='parcours p2';p.innerHTML='🔀 ORIENTATION PLURIDISCIPLINAIRE<small>'+trigs.map(k=>SPECS[k].tab).join(' + ')+'</small>'}
- else if(trigs.length===1){p.className='parcours p1';p.innerHTML='🎯 ORIENTATION CIBLÉE<small>'+SPECS[trigs[0]].tab+'</small>'}
- else{p.className='parcours p0';p.innerHTML='✅ PRÉVENTION &amp; SURVEILLANCE<small>Aucun adressage recommandé</small>'}
- // aside list
- $('#sp-list').innerHTML=KEYS.map(k=>{const S=SPECS[k],t=E[k].trig;return `<div class="sp ${t?'alert':''}"><div class="i">${S.icon}</div><div><div class="n">${S.target}</div><div class="s">${t?'⚠️ Avis recommandé':'✓ RAS'} · ${count(k)}/${S.items.length}</div></div><button class="go" data-go="${k}" type="button">Courrier</button></div>`}).join('');
- // tabs
+ const p=$('#parcours'), names=P.list.map(k=>SPECS[k].tab).join(' + ');
+ if(P.lvl===2){p.className='parcours p2';p.innerHTML='🔀 ORIENTATION PLURIDISCIPLINAIRE<small>'+esc(names)+'</small>'}
+ else if(P.lvl===1){p.className='parcours p1';p.innerHTML='🎯 ORIENTATION CIBLÉE<small>'+esc(names)+'</small>'}
+ else{p.className='parcours p0';p.innerHTML='✅ PRÉVENTION &amp; SURVEILLANCE<small>Aucun signe repéré</small>'}
+ $('#sp-list').innerHTML=KEYS.map(k=>{const S=SPECS[k],e=E[k];
+  const s=e.trig?'⚠️ Avis recommandé':(e.n?'Contrôle / surveillance':'✓ RAS');
+  return `<div class="sp ${e.trig?'alert':''}"><div class="i">${S.icon}</div><div><div class="n">${S.target}</div><div class="s">${s} · ${e.A} alerte${e.A>1?'s':''} · ${e.C} signe${e.C>1?'s':''}</div></div><button class="go" data-go="${k}" type="button">Courrier</button></div>`}).join('');
  $('#tabs').innerHTML=KEYS.map(k=>`<button type="button" class="tab ${k===curTab?'act':''} ${E[k].trig?'rec':''}" data-tab="${k}"><span class="dot"></span>${SPECS[k].icon} ${SPECS[k].tab}</button>`).join('');
- // letters
  KEYS.forEach(k=>{if(!edited[k]) letters[k]=genLetter(k,E)});
  renderPaper(E);
 }
 function renderPaper(E){
  E=E||evals();
- const k=curTab, t=E[k].trig, n=count(k);
- const st=$('#lstatus');
- st.className='status '+(t?'rec':'no');
- st.textContent=t?'✅ Courrier recommandé d’après les signes repérés — prêt à relire, imprimer ou enregistrer en PDF.'
-   :(n?'ℹ️ Seuil non atteint pour cette spécialité : le courrier reste possible, mais il n’est pas recommandé d’après la fiche.':'ℹ️ Aucun signe coché pour cette spécialité.');
+ const k=curTab, e=E[k], st=$('#lstatus');
+ st.className='status '+(e.trig?'rec':'no');
+ st.textContent=e.trig?'✅ Courrier recommandé d’après la grille de synthèse — prêt à relire, imprimer ou enregistrer en PDF.'
+  :(e.n?'ℹ️ Seuil d’alerte non atteint pour cette spécialité : le courrier reste possible (contrôle / surveillance), mais il n’est pas systématiquement recommandé.':'ℹ️ Aucun signe coché pour cette spécialité.');
  const paper=$('#paper');
  if(document.activeElement!==paper||!edited[k]) paper.innerHTML=letters[k];
  $('#edited').classList.toggle('show',edited[k]);
 }
 
-/* ---------- Génération des courriers ---------- */
+/* ---------- Courriers ---------- */
 function ph(t){return '<span class="ph">'+esc(t)+'</span>'}
+function reasonFor(k,E){
+ const S=SPECS[k], e=E[k];
+ if(!e.n) return "Aucun signe n'est coché à ce jour pour cette spécialité ; cette demande est formulée à titre de précaution.";
+ const parts=[];
+ e.ds.forEach(d=>{
+  const D=DOMAINS[d.dk];
+  if(d.trig){
+   const names=D.alerts.filter(i=>answers[i.id]).map(i=>i.label.charAt(0).toLowerCase()+i.label.slice(1));
+   parts.push(`<b>${plur(d.A,"signe d'alerte","signes d'alerte")}</b>${d.dk==='vent'||d.dk==='somm'?' '+(d.dk==='vent'?'ventilatoire'+(d.A>1?'s':''):'du sommeil'):''} (${names.join(' ; ')}) — la grille de synthèse prévoit ${D.act}`);
+  }
+ });
+ if(parts.length) return "Cet adressage repose sur la présence de "+parts.join(", ainsi que sur ")+".";
+ return `Le seuil d'alerte de la grille de synthèse n'est pas atteint (${plur(e.A,"signe d'alerte","signes d'alerte")}, ${plur(e.C,'autre signe','autres signes')}) ; conformément à l'arbre décisionnel, ces signes nécessitent un contrôle et une surveillance, d'où cette demande d'avis.`;
+}
 function genLetter(k,E){
- const S=SPECS[k], ev=E[k];
+ const S=SPECS[k], e=E[k];
  const pn=$('#p-nom').value.trim(), pt=$('#p-titre').value.trim(), pa=$('#p-adr').value.trim(), pc=$('#p-contact').value.trim();
- const name=patientName(), age=ageInfo();
- const dest=$('#f-dest').value.trim();
+ const name=patientName(), age=ageInfo(), dest=$('#f-dest').value.trim();
  const date=fmtDate($('#f-date').value||todayISO());
  const motif=$('#f-motif').value.trim();
  const motifTxt=(motif&&motif!=='Examen prévention (EBD 3-24 ans)')?' (motif : '+esc(motif)+')':'';
- const bullets=S.items.filter(i=>answers[i.id]).map(i=>`<li><b>${esc(i.letter)}</b><span class="why">${esc(i.why)}</span></li>`).join('');
+
+ // signes par domaine
+ let body='';
+ e.ds.forEach(d=>{
+  const D=DOMAINS[d.dk];
+  const al=D.alerts.filter(i=>answers[i.id]), si=D.signs.filter(i=>answers[i.id]);
+  if(!al.length&&!si.length) return;
+  if(S.domains.length>1) body+=`<p style="margin:12px 0 4px"><b>${D.name} :</b></p>`;
+  body+='<ul>'+al.map(i=>`<li><b>${esc(i.letter)}</b> <i>(signe d’alerte)</i><span class="why">${esc(i.why)}</span></li>`).join('')
+        +si.map(i=>`<li><b>${esc(i.letter)}</b><span class="why">${esc(i.why)}</span></li>`).join('')+'</ul>';
+ });
+ if(!body) body='<p><i>(Aucun signe coché pour cette spécialité.)</i></p>';
+
+ // request (+ sommeil)
+ let request=esc(S.request);
+ if(k==='orl'&&e.ds.find(d=>d.dk==='somm').trig) request+=" Compte tenu des signes d'alerte relatifs au sommeil, je vous remercie d'évaluer l'opportunité d'une orientation vers un médecin du sommeil.";
 
  // compléments
- const ctx=[];
- const typo=$('#f-typo').value, repos=$('#f-repos').value, ef=$('#f-ef').value, ctrl=$('#f-ctrl').value;
- if(k==='odf'&&typo) ctx.push('typologie faciale '+esc(typo.toLowerCase()));
+ const ctx=[]; const typo=$('#f-typo').value, repos=$('#f-repos').value, ef=$('#f-ef').value, ctrl=$('#f-ctrl').value;
+ if(k==='odf'&&typo) ctx.push('typologie faciale '+esc(typo));
  if(k==='reed'&&repos) ctx.push(repos==='ok'?'position de repos physiologique conforme (langue au palais, lèvres closes)':'position de repos physiologique non conforme (langue au palais et lèvres closes non obtenues)');
- if(conseils) ctx.push('des conseils (hygiène nasale, mastication, arrêt des habitudes de succion) ont été remis aux parents');
- if(ef!=='Aucun'&&k!=='orl') ctx.push('un éducateur fonctionnel ('+esc(ef)+') a été prescrit'+(ctrl?', avec un contrôle prévu le '+fmtDate(ctrl):''));
+ const cs=[...document.querySelectorAll('#conseils input:checked')].map(c=>CONSEILS[c.dataset.c]);
+ if(cs.length) ctx.push('des conseils ont été remis à l\'enfant et à sa famille : '+cs.join(' ; '));
+ if(ef!=='Aucun'&&k!=='orl') ctx.push('un éducateur fonctionnel ('+esc(ef)+') a été prescrit (1 à 2 h par jour et la nuit)'+(ctrl?', avec un contrôle prévu le '+fmtDate(ctrl):''));
  const ctxP=ctx.length?`<h4>Éléments complémentaires :</h4><p>À noter : ${ctx.join(' ; ')}.</p>`:'';
 
  // croisements
  const cross=[];
  KEYS.filter(o=>o!==k&&E[o].trig).forEach(o=>{
-  if(o==='orl') cross.push(k==='orl'?'':"Un bilan ORL est également préconisé en parallèle en raison de signes ventilatoires associés"+(k==='reed'?", afin de lever un éventuel obstacle ventilatoire avant ou pendant la rééducation.":"."));
+  if(o==='orl') cross.push("Un bilan ORL est également préconisé en parallèle en raison de signes ventilatoires ou du sommeil"+(k==='reed'?", afin de lever un éventuel obstacle ventilatoire avant ou pendant la rééducation.":"."));
   if(o==='odf') cross.push("Un avis orthodontique est également sollicité"+(k==='orl'?" pour des anomalies crânio-faciales associées.":"."));
   if(o==='reed') cross.push("Un bilan oro-myofonctionnel est également demandé pour des déséquilibres fonctionnels associés.");
  });
- const crossP=cross.filter(Boolean).length?`<p>${cross.filter(Boolean).join(' ')}</p>`:'';
-
  const copie=$('#f-med').value.trim();
- const cible=k==='reed'?'':'';
+ const head=(pn?esc(pn):ph('Dr [Votre nom]'));
  return `
- <div class="l-head"><b>${pn?esc(pn):ph('Dr [Votre nom]')}</b>${pt?' — '+esc(pt):''}${(pa||pc)?'<br>'+[pa,pc].filter(Boolean).map(esc).join(' • '):''}</div>
+ <div class="l-head"><b>${head}</b>${pt?' — '+esc(pt):''}${(pa||pc)?'<br>'+[pa,pc].filter(Boolean).map(esc).join(' • '):''}</div>
  <div class="l-meta"><p>Le ${date}${dest?'<br>À l’attention du '+esc(dest):''}</p></div>
  <p><b>Objet :</b> ${esc(S.objet)}</p>
  <p>Cher(e) Confrère,</p>
  <p>J’ai reçu ce jour en consultation de prévention bucco-dentaire <b>${name?esc(name):ph('[Nom Prénom du patient]')}</b>, ${age?'âgé(e) de '+esc(age):ph('âgé(e) de [Âge]')}${motifTxt}.</p>
  <p>${esc(S.intro)}</p>
- ${bullets?'<ul>'+bullets+'</ul>':'<p><i>(Aucun signe coché pour cette spécialité.)</i></p>'}
+ ${body}
  <h4>Motif de l’adressage :</h4>
- <p>${S.reason(ev)}</p>
- <p>${esc(S.request)}</p>
+ <p>${reasonFor(k,E)}</p>
+ <p>${request}</p>
  ${ctxP}
- ${crossP}
+ ${cross.length?'<p>'+cross.join(' ')+'</p>':''}
  <p>Je reste à votre entière disposition pour échanger sur l’évolution du patient et coordonner la suite de son parcours de soins${k==='reed'?", notamment si la prescription d'un éducateur fonctionnel s'avère pertinente en appui de votre travail":''}.</p>
  <p>Confraternellement,</p>
- <p>${pn?esc(pn):ph('Dr [Votre nom]')}</p>
+ <p>${head}</p>
  ${copie?`<p style="font-size:.9rem">Copie à : ${esc(copie)}</p>`:''}
- <div class="l-foot">Courrier établi à partir d’un questionnaire de dépistage clinique (aide à la décision). Il ne constitue pas un diagnostic. Document confidentiel couvert par le secret professionnel.</div>`;
+ <div class="l-foot">Repérage réalisé selon la grille de synthèse et l’arbre décisionnel du guide « L’éducation fonctionnelle » (Objectif Prévention, UFSBD / SFODF, novembre 2026). Courrier établi à partir d’un questionnaire de dépistage clinique (aide à la décision) : il ne constitue pas un diagnostic. Document confidentiel couvert par le secret professionnel.</div>`;
 }
 
 /* ---------- Événements ---------- */
@@ -568,7 +625,6 @@ function bind(){
   const tb=e.target.closest('[data-tab]'); if(tb){curTab=tb.dataset.tab;update();return}
   const go=e.target.closest('[data-go]'); if(go){curTab=go.dataset.go;update();$('#courriers').scrollIntoView({behavior:'smooth',block:'start'});return}
  });
- $('#seg-conseils').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;conseils=b.dataset.v==='1';refreshSeg($('#seg-conseils'),conseils);update()});
  $('#b-regen').addEventListener('click',()=>{edited[curTab]=false;update();toast('Courrier régénéré d’après vos réponses.')});
  $('#b-print').addEventListener('click',()=>{try{window.print()}catch(_){}toast('Si l’impression ne s’ouvre pas (aperçu intégré), ouvrez le fichier HTML dans votre navigateur.')});
  $('#b-copy').addEventListener('click',async()=>{
@@ -578,7 +634,7 @@ function bind(){
  });
  $('#b-doc').addEventListener('click',()=>{
   try{
-   const html='<html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;font-size:11pt;line-height:1.5}h4{color:#000;text-decoration:underline;font-size:11pt}.why{color:#555;font-style:italic;display:block}.l-meta{text-align:right}</style></head><body>'+$('#paper').innerHTML+'</body></html>';
+   const html='<html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;font-size:11pt;line-height:1.5}h4{color:#000;text-decoration:underline;font-size:11pt}.why{color:#3a3a3a;font-style:italic;display:block}.l-meta{text-align:right}</style></head><body>'+$('#paper').innerHTML+'</body></html>';
    const blob=new Blob(['﻿',html],{type:'application/msword'});
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='courrier-'+curTab+'.doc';document.body.appendChild(a);a.click();a.remove();
    toast('Si le téléchargement ne démarre pas (aperçu intégré), ouvrez le fichier HTML dans votre navigateur.');
@@ -593,19 +649,17 @@ function bind(){
 }
 function resetPatient(){
  ['f-nom','f-dob','f-med','f-dest','f-typo','f-repos'].forEach(id=>$('#'+id).value='');
- $('#f-motif').value='Examen prévention (EBD 3-24 ans)';
- $('#f-ef').value='Aucun'; $('#f-anon').checked=false;
+ $('#f-motif').value='Examen prévention (EBD 3-24 ans)'; $('#f-ef').value='Aucun'; $('#f-anon').checked=false;
+ document.querySelectorAll('#conseils input').forEach(c=>c.checked=false);
  $('#f-date').value=todayISO(); $('#f-ctrl').value=addDaysISO(todayISO(),35);
- conseils=false; refreshSeg($('#seg-conseils'),false);
- KEYS.forEach(k=>{edited[k]=false;SPECS[k].items.forEach(i=>{answers[i.id]=false;refreshSeg(document.querySelector('.seg[data-id="'+i.id+'"]'),false)})});
+ KEYS.forEach(k=>edited[k]=false);
+ Object.keys(answers).forEach(id=>{answers[id]=false;refreshSeg(document.querySelector('.seg[data-id="'+id+'"]'),false)});
+ document.querySelectorAll('details.ask').forEach(d=>d.open=false);
  curTab='orl'; update(); window.scrollTo({top:0,behavior:'smooth'}); toast('Toutes les données patient ont été effacées.');
 }
-
-/* ---------- Coordonnées praticien (seules données mémorisées) ---------- */
 function savePrat(){try{localStorage.setItem('ef_prat',JSON.stringify({n:$('#p-nom').value,t:$('#p-titre').value,a:$('#p-adr').value,c:$('#p-contact').value}))}catch(_){}}
 function loadPrat(){try{const o=JSON.parse(localStorage.getItem('ef_prat')||'null');if(o){$('#p-nom').value=o.n||'';$('#p-titre').value=o.t||'';$('#p-adr').value=o.a||'';$('#p-contact').value=o.c||''}}catch(_){}}
 
-/* ---------- Init ---------- */
 buildQuestionnaires();
 document.querySelectorAll('.seg').forEach(s=>refreshSeg(s,false));
 $('#f-date').value=todayISO(); $('#f-ctrl').value=addDaysISO(todayISO(),35);
