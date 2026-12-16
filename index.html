@@ -174,6 +174,7 @@ details.ask summary::before{content:"＋ "}
 details.ask[open] summary::before{content:"− "}
 details.ask ul{margin:6px 0 4px;padding-left:18px;font-size:.85rem;color:var(--muted)}
 details.ask li{margin:3px 0}
+.ref-img{display:block;max-width:100%;width:560px;height:auto;margin:8px 0 4px;border-radius:14px 14px 14px 5px;border:1px solid var(--line)}
 .chks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(max-width:640px){.chks{grid-template-columns:1fr}}
 .chk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px 14px 14px 5px;background:var(--surface-2);cursor:pointer;font-size:.9rem;font-weight:600;transition:.15s}
@@ -337,7 +338,7 @@ const DOMAINS = {
     letter:'Une congestion nasale fréquente',why:"Même sans obstacle anatomique majeur, une obstruction nasale fonctionnelle limite le passage de l'air par le nez et favorise une ventilation orale qui s'installe dans le temps."},
    {id:'v4',label:"Signes évocateurs d'allergie",ask:["Éternuements répétés, congestion nasale chronique, écoulement nasal, toux ou sifflements respiratoires ?","A-t-il ou a-t-il eu de l'asthme ?"],
     letter:"Des signes évocateurs d'allergie (éternuements, rhinorrhée, toux, sifflements ou asthme)",why:"Une allergie respiratoire ou un asthme a un impact sur la ventilation nasale et la qualité du sommeil ; en cas de doute, un bilan spécialisé (ORL, pneumologue, allergologue) est préférable."},
-   {id:'v5',label:'Hypertrophie amygdalienne suspectée ou connue',ask:["L'examen clinique évoque-t-il une hypertrophie amygdalienne ?","Classification de Friedman : 0 = luette et piliers visibles · 1 = amygdales cachées dans la loge · 2 = dépassent la loge · 3 = dépassent largement la loge sans se toucher sur la ligne médiane · 4 = jointes au niveau de la luette."],
+   {id:'v5',img:'img/friedman.jpg',imgAlt:'Grades de Friedman : 0 à 4',label:'Hypertrophie amygdalienne suspectée ou connue',ask:["L'examen clinique évoque-t-il une hypertrophie amygdalienne ?","Évaluation selon la classification de Friedman (grades 0 à 4, ci-dessous)."],
     letter:'Une hypertrophie amygdalienne suspectée ou connue',why:"Elle peut réduire le calibre des voies aériennes supérieures ; elle ne constitue pas à elle seule une indication chirurgicale, son retentissement devant être évalué par le médecin ORL."}
   ],
   alerts:[
@@ -428,7 +429,7 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 
 /* ---------- Questionnaires ---------- */
 function itemHTML(i,alert){
- const ask=(i.ask&&i.ask.length)?`<details class="ask"><summary>Que repérer ?</summary><ul>${i.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:'';
+ const ask=(i.ask&&i.ask.length)?`<details class="ask"><summary>Que repérer ?</summary><ul>${i.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>${i.img?`<img class="ref-img" src="${i.img}" alt="${esc(i.imgAlt||'')}" loading="lazy">`:''}</details>`:'';
  return `<div class="item ${alert?'alert':''}" id="it-${i.id}">
    <div class="grow"><div class="t">${alert?'<span class="badge-alert">Alerte</span>':''}${esc(i.label)}</div>${ask}</div>
    <div class="seg" data-id="${i.id}" role="group" aria-label="${esc(i.label)}"><button type="button" data-v="0" class="sel-no">Non</button><button type="button" data-v="1">Oui</button></div>
