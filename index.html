@@ -147,16 +147,16 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .paper-wrap{background:var(--surface-2);border-radius:22px 22px 22px 8px;padding:24px;overflow:auto}
 #paper{background:#fff;max-width:760px;margin:0 auto;padding:46px 54px;min-height:520px;box-shadow:var(--shadow-2);font-family:Georgia,"Times New Roman",serif;font-size:.98rem;line-height:1.6;color:#1a1a1a;border-radius:4px}
 #paper:focus{outline:2px solid rgba(14,124,138,.5)}
-#paper .l-head{border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:22px;font-size:.92rem}
-#paper .l-head b{font-size:1.08rem;color:var(--brand-deep)}
+#paper .l-head{border-bottom:1.5px solid #1a1a1a;padding-bottom:10px;margin-bottom:22px;font-size:.92rem}
+#paper .l-head b{font-size:1.08rem;color:#1a1a1a}
 #paper p{margin:0 0 12px}
 #paper .l-meta{text-align:right}
-#paper h4{margin:20px 0 6px;font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--brand)}
+#paper h4{margin:20px 0 6px;font:700 1rem Georgia,"Times New Roman",serif;text-decoration:underline;text-underline-offset:3px;color:#1a1a1a}
 #paper ul{margin:0 0 14px;padding-left:20px}
 #paper li{margin-bottom:10px}
-#paper li::marker{color:var(--brand)}
-#paper .why{display:block;color:#4a5b68;font-size:.92rem;font-style:italic}
-#paper .l-foot{margin-top:24px;padding-top:10px;border-top:1px solid #ddd;font:400 .78rem var(--font);color:#6a7882}
+#paper li::marker{color:#1a1a1a}
+#paper .why{display:block;color:#3a3a3a;font-size:.92rem;font-style:italic}
+#paper .l-foot{margin-top:24px;padding-top:10px;border-top:1px solid #ddd;font:400 .78rem var(--font);color:#666}
 #paper .ph{background:#fff6d6;border-radius:3px;padding:0 3px}
 @media(max-width:640px){#paper{padding:26px 20px}.paper-wrap{padding:10px}}
 
@@ -521,7 +521,7 @@ function genLetter(k,E){
  if(k==='reed'&&repos) ctx.push(repos==='ok'?'position de repos physiologique conforme (langue au palais, lèvres closes)':'position de repos physiologique non conforme (langue au palais et lèvres closes non obtenues)');
  if(conseils) ctx.push('des conseils (hygiène nasale, mastication, arrêt des habitudes de succion) ont été remis aux parents');
  if(ef!=='Aucun'&&k!=='orl') ctx.push('un éducateur fonctionnel ('+esc(ef)+') a été prescrit'+(ctrl?', avec un contrôle prévu le '+fmtDate(ctrl):''));
- const ctxP=ctx.length?`<h4>Éléments complémentaires</h4><p>À noter : ${ctx.join(' ; ')}.</p>`:'';
+ const ctxP=ctx.length?`<h4>Éléments complémentaires :</h4><p>À noter : ${ctx.join(' ; ')}.</p>`:'';
 
  // croisements
  const cross=[];
@@ -542,7 +542,7 @@ function genLetter(k,E){
  <p>J’ai reçu ce jour en consultation de prévention bucco-dentaire <b>${name?esc(name):ph('[Nom Prénom du patient]')}</b>, ${age?'âgé(e) de '+esc(age):ph('âgé(e) de [Âge]')}${motifTxt}.</p>
  <p>${esc(S.intro)}</p>
  ${bullets?'<ul>'+bullets+'</ul>':'<p><i>(Aucun signe coché pour cette spécialité.)</i></p>'}
- <h4>Motif de l’adressage</h4>
+ <h4>Motif de l’adressage :</h4>
  <p>${S.reason(ev)}</p>
  <p>${esc(S.request)}</p>
  ${ctxP}
@@ -578,7 +578,7 @@ function bind(){
  });
  $('#b-doc').addEventListener('click',()=>{
   try{
-   const html='<html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;font-size:11pt;line-height:1.5}h4{color:#0a7d70;text-transform:uppercase;font-size:9pt}.why{color:#555;font-style:italic;display:block}.l-meta{text-align:right}</style></head><body>'+$('#paper').innerHTML+'</body></html>';
+   const html='<html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;font-size:11pt;line-height:1.5}h4{color:#000;text-decoration:underline;font-size:11pt}.why{color:#555;font-style:italic;display:block}.l-meta{text-align:right}</style></head><body>'+$('#paper').innerHTML+'</body></html>';
    const blob=new Blob(['﻿',html],{type:'application/msword'});
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='courrier-'+curTab+'.doc';document.body.appendChild(a);a.click();a.remove();
    toast('Si le téléchargement ne démarre pas (aperçu intégré), ouvrez le fichier HTML dans votre navigateur.');
